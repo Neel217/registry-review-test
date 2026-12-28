@@ -1,0 +1,17 @@
+name: Dismiss Stale PR Approvals
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    branches:
+      - main
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  dismiss_approvals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: bazelbuild/continuous-integration/actions/bcr-pr-reviewer@52d044a356d6d307e000c56b2716cbedd81b200f
+        with:
+          token: ${{ github.token }}
+          action-type: dismiss_approvals
